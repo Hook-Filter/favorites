@@ -131,7 +131,7 @@ abstract class FavoriteListTypeBase
 		if ( !empty($this->favorites) ) return;
 		$out = $this->listOpening();
 		$out .= '<' . $this->list_options->wrapper_type;
-		$out .= ' data-postid="0" data-nofavorites class="no-favorites">' . $this->list_options->no_favorites;
+		$out .= ' data-postid="0" data-nofavorites class="no-favorites">' . wp_kses_post($this->list_options->no_favorites);
 		$out .= '</' . $this->list_options->wrapper_type . '>';
 		$out .= $this->listClosing();
 		return $out;
