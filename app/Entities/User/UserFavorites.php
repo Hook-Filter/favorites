@@ -4,6 +4,7 @@ namespace Favorites\Entities\User;
 use Favorites\Entities\User\UserRepository;
 use Favorites\Entities\Favorite\FavoriteFilter;
 use Favorites\Entities\FavoriteList\FavoriteList;
+use Favorites\Entities\PostType\PostTypeRepository;
 
 class UserFavorites 
 {
@@ -36,6 +37,11 @@ class UserFavorites
 	*/
 	private $user_repo;
 
+	/**
+	* Post Type Repository
+	*/
+	private $post_type_repo;
+
 	public function __construct($user_id = null, $site_id = null, $links = false, $filters = null)
 	{
 		$this->user_id = $user_id;
@@ -43,6 +49,7 @@ class UserFavorites
 		$this->links = $links;
 		$this->filters = $filters;
 		$this->user_repo = new UserRepository;
+		$this->post_type_repo = new PostTypeRepository;
 	}
 
 	/**
@@ -123,9 +130,6 @@ class UserFavorites
 	private function postExists($id)
 	{
 		$allowed_statuses = ( isset($this->filters['status']) && is_array($this->filters['status']) ) ? $this->filters['status'] : array('publish');
-		$status = get_post_status($id);
-		if ( !$status ) return false;
-		if ( !in_array($status, $allowed_statuses) ) return false;
-		return true;
+		return $this->post_type_repo->isListable($id, $allowed_statuses);
 	}
 }

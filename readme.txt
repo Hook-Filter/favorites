@@ -82,7 +82,7 @@ As of version 1.1.0, Favorites is compatible with multisite installations. By de
 == Changelog ==
 
 = 2.3.9 =
-* Security update. Thank you to kta1kri for the responsible disclosure
+* Security updates. Thank you to kta1kri for the responsible disclosures
 * Fixes issue where adding custom markup in the favorites button was not saving correctly
 * Fix in multisite performance
 * Updates for PHP v8 compatibility

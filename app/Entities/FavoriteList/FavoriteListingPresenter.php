@@ -151,10 +151,12 @@ class FavoriteListingPresenter
 	private function getPostExcerpt()
 	{
 		$post_id = $this->favorite;
+		if ( post_password_required($post_id) ) return '';
 		$custom_excerpt = get_post_field('post_excerpt', $this->favorite);
 		if ( $custom_excerpt ) return $custom_excerpt;
 
     	$the_post = get_post($post_id);
+    	if ( !$the_post ) return '';
     	$the_excerpt = $the_post->post_content;
     	$excerpt_length = 35;
     	$the_excerpt = strip_tags(strip_shortcodes($the_excerpt));

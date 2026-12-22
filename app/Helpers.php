@@ -134,4 +134,19 @@ class Helpers
 		}
 		return array();
 	}
+
+	/**
+	* Switch to a site on multisite, only if it exists and differs from the current site
+	* @param int $site_id
+	* @return boolean whether a switch occurred (restore_current_blog() must be called if true)
+	*/
+	public static function switchToSite($site_id)
+	{
+		if ( !is_multisite() ) return false;
+		$site_id = intval($site_id);
+		if ( $site_id < 1 || $site_id === get_current_blog_id() ) return false;
+		if ( !get_site($site_id) ) return false;
+		switch_to_blog($site_id);
+		return true;
+	}
 }

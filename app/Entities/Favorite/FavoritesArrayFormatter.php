@@ -4,6 +4,8 @@ namespace Favorites\Entities\Favorite;
 use Favorites\Entities\Post\FavoriteCount;
 use Favorites\Entities\Favorite\FavoriteButton;
 use Favorites\Entities\FavoriteList\FavoriteList;
+use Favorites\Entities\PostType\PostTypeRepository;
+use Favorites\Helpers;
 
 /**
 * Format the user's favorite array to include additional post data
@@ -88,18 +90,28 @@ class FavoritesArrayFormatter
 	private function addPostData()
 	{
 		$this->checkCurrentPost();
+		$post_type_repo = new PostTypeRepository;
 		foreach ( $this->formatted_favorites as $site => $site_favorites ){
+			$site_id = ( isset($site_favorites['site_id']) ) ? $site_favorites['site_id'] : get_current_blog_id();
+			// Post data must come from the site the favorites belong to (multisite)
+			$switched = Helpers::switchToSite($site_id);
 			foreach ( $site_favorites['posts'] as $key => $favorite ){
-				$site_id = $this->formatted_favorites[$site]['site_id'];
+				// Favorites come from the user's cookie/session, so only return data for posts that can be listed
+				if ( !$post_type_repo->isListable($key) ){
+					unset($this->formatted_favorites[$site]['posts'][$key]);
+					continue;
+				}
 				$this->formatted_favorites[$site]['posts'][$key]['post_type'] = get_post_type($key);
 				$this->formatted_favorites[$site]['posts'][$key]['title'] = get_the_title($key);
 				$this->formatted_favorites[$site]['posts'][$key]['permalink'] = get_the_permalink($key);
 				$this->formatted_favorites[$site]['posts'][$key]['total'] = $this->counter->getCount($key, $site_id);
 				$this->formatted_favorites[$site]['posts'][$key]['thumbnails'] = $this->getThumbnails($key);
-				$this->formatted_favorites[$site]['posts'][$key]['excerpt'] = apply_filters('the_excerpt', get_post_field('post_excerpt', $key));
+				$excerpt = ( post_password_required($key) ) ? '' : get_post_field('post_excerpt', $key);
+				$this->formatted_favorites[$site]['posts'][$key]['excerpt'] = apply_filters('the_excerpt', $excerpt);
 				$button = new FavoriteButton($key, $site_id);
 				$this->formatted_favorites[$site]['posts'][$key]['button'] = $button->display(false);
 			}
+			if ( $switched ) restore_current_blog();
 			$this->formatted_favorites[$site] = array_reverse($this->formatted_favorites[$site]);
 		}
 	}
