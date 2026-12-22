@@ -76,15 +76,26 @@ class SyncSingleFavorite
 	private function removeFavorite()
 	{
 		$favorites = $this->user->getAllFavorites($this->site_id);
+		if ( !is_array($favorites) ) $favorites = [];
 
 		foreach($favorites as $key => $site_favorites){
+			if ( !is_array($site_favorites) || !isset($site_favorites['site_id']) ) continue;
 			if ( $site_favorites['site_id'] !== $this->site_id ) continue;
-			foreach($site_favorites['posts'] as $k => $fav){
-				if ( $fav == $this->post_id ) unset($favorites[$key]['posts'][$k]);
+			if ( !isset($site_favorites['posts']) || !is_array($site_favorites['posts']) ){
+				$favorites[$key]['posts'] = [];
+			} else {
+				foreach($site_favorites['posts'] as $k => $fav){
+					if ( $fav == $this->post_id ) unset($favorites[$key]['posts'][$k]);
+				}
 			}
-			if ( !Helpers::groupsExist($site_favorites) ) return;
+			if ( !Helpers::groupsExist($site_favorites) ) continue;
 			foreach( $site_favorites['groups'] as $group_key => $group){
+				if ( !is_array($group) || !isset($group['group_id']) ) continue;
 				if ( $group['group_id'] !== $this->group_id ) continue;
+				if ( !isset($group['posts']) || !is_array($group['posts']) ){
+					$favorites[$key]['groups'][$group_key]['posts'] = [];
+					continue;
+				}
 				foreach ( $group['posts'] as $k => $g_post_id ){
 					if ( $g_post_id == $this->post_id ) unset($favorites[$key]['groups'][$group_key]['posts'][$k]);
 				}
@@ -100,6 +111,7 @@ class SyncSingleFavorite
 	private function addFavorite()
 	{
 		$favorites = $this->user->getAllFavorites($this->site_id);
+		if ( !is_array($favorites) ) $favorites = [];
 		if ( !Helpers::siteExists($this->site_id, $favorites) ){
 			$favorites[] = [
 				'site_id' => $this->site_id,
@@ -108,7 +120,9 @@ class SyncSingleFavorite
 		}
 		// Loop through each site's favorites, continue if not the correct site id
 		foreach($favorites as $key => $site_favorites){
+			if ( !is_array($site_favorites) || !isset($site_favorites['site_id']) ) continue;
 			if ( $site_favorites['site_id'] !== $this->site_id ) continue;
+			if ( !isset($favorites[$key]['posts']) || !is_array($favorites[$key]['posts']) ) $favorites[$key]['posts'] = [];
 			$favorites[$key]['posts'][] = $this->post_id;
 
 			// Add the default group if it doesn't exist yet
@@ -123,8 +137,10 @@ class SyncSingleFavorite
 				];
 			}
 			foreach( $favorites[$key]['groups'] as $group_key => $group){
-				if ( $group['group_id'] == $this->group_id ) 
-					$favorites[$key]['groups'][$group_key]['posts'][] = $this->post_id;
+				if ( !is_array($group) || !isset($group['group_id']) ) continue;
+				if ( $group['group_id'] != $this->group_id ) continue;
+				if ( !isset($group['posts']) || !is_array($group['posts']) ) $favorites[$key]['groups'][$group_key]['posts'] = [];
+				$favorites[$key]['groups'][$group_key]['posts'][] = $this->post_id;
 			}
 		}
 		$this->updateUserMeta($favorites);

@@ -90,6 +90,7 @@ class UserRepository
 	*/
 	private function favoritesWithSiteID($favorites)
 	{
+		if ( !is_array($favorites) ) $favorites = [];
 		if ( Helpers::keyExists('site_favorites', $favorites) ){
 			foreach($favorites as $key => $site_favorites){
 				if ( !isset($favorites[$key]['site_favorites']) ) continue;
@@ -98,14 +99,39 @@ class UserRepository
 				if ( isset($favorites[$key]['total']) ) unset($favorites[$key]['total']);
 			}
 		}
-		if ( Helpers::keyExists('site_id', $favorites) ) return $favorites;
+		if ( Helpers::keyExists('site_id', $favorites) ) return $this->normalizeFavorites($favorites);
 		$new_favorites = [
 			[
 				'site_id' => 1,
 				'posts' => $favorites
 			]
 		];
-		return $new_favorites;
+		return $this->normalizeFavorites($new_favorites);
+	}
+
+	/**
+	* Ensure posts and groups in saved favorites are arrays
+	* Repairs empty or corrupted saved data (PHP 8 compatibility)
+	*/
+	private function normalizeFavorites($favorites)
+	{
+		foreach ( $favorites as $key => $site_favorites ){
+			if ( !is_array($site_favorites) ) continue;
+			if ( !isset($site_favorites['posts']) || !is_array($site_favorites['posts']) ) $favorites[$key]['posts'] = [];
+			if ( !isset($site_favorites['groups']) ) continue;
+			if ( !is_array($site_favorites['groups']) ){
+				$favorites[$key]['groups'] = [];
+				continue;
+			}
+			foreach ( $site_favorites['groups'] as $group_key => $group ){
+				if ( !is_array($group) ){
+					unset($favorites[$key]['groups'][$group_key]);
+					continue;
+				}
+				if ( !isset($group['posts']) || !is_array($group['posts']) ) $favorites[$key]['groups'][$group_key]['posts'] = [];
+			}
+		}
+		return $favorites;
 	}
 
 	/**
@@ -116,12 +142,13 @@ class UserRepository
 	*/
 	private function favoritesWithGroups($favorites)
 	{
+		if ( !isset($favorites[0]) || !is_array($favorites[0]) ) return $favorites;
 		if ( Helpers::groupsExist($favorites[0]) ) return $favorites;
 		$data = [
 			'group_id' => 1,
-			'site_id' => $favorites[0]['site_id'],
+			'site_id' => ( isset($favorites[0]['site_id']) ) ? $favorites[0]['site_id'] : 1,
 			'group_name' => __('Default List', 'favorites'),
-			'posts' => $favorites[0]['posts']
+			'posts' => ( isset($favorites[0]['posts']) && is_array($favorites[0]['posts']) ) ? $favorites[0]['posts'] : []
 		];
 		$favorites[0]['groups'] = [
 			$data
@@ -186,6 +213,7 @@ class UserRepository
 	public function isFavorite($post_id, $site_id = 1, $user_id = null, $group_id = null)
 	{
 		$favorites = $this->getFavorites($user_id, $site_id, $group_id);
+		if ( !is_array($favorites) ) return false;
 		if ( in_array($post_id, $favorites) ) return true;
 		return false;
 	}
