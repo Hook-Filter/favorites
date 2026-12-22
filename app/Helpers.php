@@ -60,6 +60,7 @@ class Helpers
 	*/
 	public static function keyExists($needle, $haystack)
 	{
+		if ( !is_array($haystack) ) return false;
 		if ( array_key_exists($needle, $haystack) || in_array($needle, $haystack) ){
 			return true;
 		} else {
@@ -79,8 +80,9 @@ class Helpers
 	*/
 	public static function siteExists($site_id, $meta)
 	{
+		if ( !is_array($meta) ) return false;
 		foreach ( $meta as $key => $site ){
-			if ( $site['site_id'] == $site_id ) return true;
+			if ( is_array($site) && isset($site['site_id']) && $site['site_id'] == $site_id ) return true;
 		}
 		return false;
 	}
@@ -93,7 +95,7 @@ class Helpers
 	*/
 	public static function groupsExist($site_favorites)
 	{
-		if ( isset($site_favorites['groups']) && !empty($site_favorites['groups']) ) return true;
+		if ( isset($site_favorites['groups']) && is_array($site_favorites['groups']) && !empty($site_favorites['groups']) ) return true;
 		return false;
 	}
 
@@ -123,6 +125,7 @@ class Helpers
 	{
 		foreach($all_favorites as $key => $site_favorites){
 			if ( $site_favorites['site_id'] !== $site_id ) continue;
+			if ( !self::groupsExist($site_favorites) ) continue;
 			foreach ( $all_favorites[$key]['groups'] as $group ){
 				if ( $group['group_id'] == $group_id ){
 					return $group['posts'];

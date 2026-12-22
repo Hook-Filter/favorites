@@ -37,7 +37,7 @@ class FavoriteList extends AJAXListenerBase
 		$thumbnail_size = ( isset($_POST['thumbnail_size']) ) ? sanitize_text_field(wp_unslash($_POST['thumbnail_size'])) : '';
 		$this->data['thumbnail_size'] = ( in_array($thumbnail_size, get_intermediate_image_sizes(), true) ) ? $thumbnail_size : 'thumbnail';
 		$this->data['include_excerpt'] = ( isset($_POST['include_excerpt']) && $_POST['include_excerpt'] == 'true' ) ? true : false;
-		$this->data['no_favorites'] = ( isset($_POST['no_favorites']) ) ? sanitize_text_field($_POST['no_favorites']) : '';
+		$this->data['no_favorites'] = ( isset($_POST['no_favorites']) ) ? wp_kses_post(wp_unslash($_POST['no_favorites'])) : '';
 		$this->data['post_types'] = ( isset($_POST['post_types']) ) ? explode(',', $_POST['post_types']) : array();
 	}
 

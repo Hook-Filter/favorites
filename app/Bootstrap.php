@@ -20,7 +20,6 @@ class Bootstrap
 		add_action( 'init', [$this, 'init']);
 		add_action( 'admin_init', [$this, 'adminInit']);
 		add_filter( 'plugin_action_links_' . 'favorites/favorites.php', [$this, 'settingsLink']);
-		add_action( 'init', [$this, 'addLocalization']);
 	}
 
 	/**
@@ -28,6 +27,10 @@ class Bootstrap
 	*/
 	public function init()
 	{
+		$this->addLocalization();
+		global $favorites_name;
+		$favorites_name = __('Favorites', 'favorites');
+		
 		new Config\Settings;
 		new Activation\Activate;
 		new Activation\Dependencies;
@@ -70,8 +73,9 @@ class Bootstrap
 	{
 		load_plugin_textdomain(
 			'favorites', 
-			false, 
-			dirname( dirname( plugin_basename( __FILE__ ) ) ) . '/languages' );
+			false,
+			dirname(dirname(plugin_basename( __FILE__ ))) . '/languages' 
+		);
 	}
 
 	/**

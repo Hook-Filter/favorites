@@ -131,7 +131,7 @@ abstract class FavoriteListTypeBase
 		if ( !empty($this->favorites) ) return;
 		$out = $this->listOpening();
 		$out .= '<' . $this->list_options->wrapper_type;
-		$out .= ' data-postid="0" data-nofavorites class="no-favorites">' . $this->list_options->no_favorites;
+		$out .= ' data-postid="0" data-nofavorites class="no-favorites">' . wp_kses_post($this->list_options->no_favorites);
 		$out .= '</' . $this->list_options->wrapper_type . '>';
 		$out .= $this->listClosing();
 		return $out;
@@ -142,15 +142,25 @@ abstract class FavoriteListTypeBase
 	*/
 	public function getListMarkup()
 	{
-		if ( is_multisite() ) switch_to_blog($this->list_options->site_id);
-		if ( empty($this->favorites) ) return $this->noFavorites();
+		$switched = false;
+		$site_id = intval($this->list_options->site_id);
+		if ( is_multisite() && $site_id > 0 && $site_id !== get_current_blog_id() ){
+			switch_to_blog($site_id);
+			$switched = true;
+		}
+
+		if ( empty($this->favorites) ){
+			$out = $this->noFavorites();
+			if ( $switched ) restore_current_blog();
+			return $out;
+		}
 
 		$out = $this->listOpening();	
 		foreach ( $this->favorites as $key => $favorite ){
 			$out .= $this->listing($favorite);
 		}
 		$out .= $this->listClosing();
-		if ( is_multisite() ) restore_current_blog();
+		if ( $switched ) restore_current_blog();
 		return $out;
 	}
 }
