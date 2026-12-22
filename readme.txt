@@ -81,6 +81,10 @@ As of version 1.1.0, Favorites is compatible with multisite installations. By de
 
 == Changelog ==
 
+= 2.3.7 =
+* Security update. Thank you to kta1kri for the responsible disclosure
+
+
 = 2.3.6 =
 * Adds filter to customize the "Clear Favorites" button text (favorites/clear_favorites_text)
 * Adds filter to customize the "No Favorites" text in a list (favorites/no_favorites_text)

@@ -549,6 +549,9 @@ class SettingsRepository
 			],
 			'strong' => []
 		];
+		$allowed = apply_filters('favorites/button/allowed_html', $allowed);
+		// Decode before filtering so encoded markup can't bypass wp_kses
+		$output = html_entity_decode($output, ENT_QUOTES, 'UTF-8');
 		$output = wp_kses($output, $allowed);
 		return $output;
 	}

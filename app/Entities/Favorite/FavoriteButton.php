@@ -148,7 +148,7 @@ class FavoriteButton
 			$html .= '<i class="' . $this->button_options['button_type']['icon_class'] . '" style="' . $this->styleAttributes(true) . '"></i>';
 			$html .= ( $this->favorited ) ? $this->button_options['button_type']['state_active'] : $this->button_options['button_type']['state_default'];
 		} else {
-			$html .= ( $this->favorited ) ? html_entity_decode($this->settings_repo->buttonTextFavorited()) : html_entity_decode($this->settings_repo->buttonText());
+			$html .= ( $this->favorited ) ? $this->settings_repo->buttonTextFavorited() : $this->settings_repo->buttonText();
 		}
 		return apply_filters('favorites/button/html', $html, $this->post_id, $this->favorited, $this->site_id);
 	}
