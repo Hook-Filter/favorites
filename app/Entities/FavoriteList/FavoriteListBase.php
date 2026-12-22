@@ -38,7 +38,7 @@ abstract class FavoriteListBase
 		$this->list_options->filters = ( isset($options['filters']) ) ? $options['filters'] : null;
 		$this->list_options->include_button = ( isset($options['include_button']) ) ? $options['include_button'] : false;
 		$this->list_options->include_thumbnails = ( isset($options['include_thumbnails']) ) ? $options['include_thumbnails'] : false;
-		$this->list_options->thumbnail_size = ( isset($options['thumbnail_size']) ) ? $options['thumbnail_size'] : 'thumbnail';
+		$this->list_options->thumbnail_size = ( isset($options['thumbnail_size']) && in_array($options['thumbnail_size'], get_intermediate_image_sizes(), true) ) ? $options['thumbnail_size'] : 'thumbnail';
 		$this->list_options->include_excerpt = ( isset($options['include_excerpt']) ) ? $options['include_excerpt'] : false;
 		$this->list_options->include_links = ( isset($options['include_links']) ) ? $options['include_links'] : false;
 		$this->list_options->customized = $this->settings_repo->listCustomization('customize');
