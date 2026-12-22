@@ -116,7 +116,10 @@ class UserRepository
 	private function normalizeFavorites($favorites)
 	{
 		foreach ( $favorites as $key => $site_favorites ){
-			if ( !is_array($site_favorites) ) continue;
+			if ( !is_array($site_favorites) ){
+				unset($favorites[$key]);
+				continue;
+			}
 			if ( !isset($site_favorites['posts']) || !is_array($site_favorites['posts']) ) $favorites[$key]['posts'] = [];
 			if ( !isset($site_favorites['groups']) ) continue;
 			if ( !is_array($site_favorites['groups']) ){

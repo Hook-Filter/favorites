@@ -84,6 +84,13 @@ class Bootstrap
 	public function startSession()
 	{
 		if ( $this->settings_repo->saveType() !== 'session' ) return;
-		if ( !session_id() ) session_start();
+		if ( session_status() !== PHP_SESSION_NONE || headers_sent() ) return;
+		// Favorites are only written to the session during AJAX requests,
+		// so close it immediately elsewhere to avoid blocking REST/loopback requests
+		if ( wp_doing_ajax() ){
+			session_start();
+		} else {
+			session_start(['read_and_close' => true]);
+		}
 	}
 }

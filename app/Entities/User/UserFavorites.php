@@ -54,8 +54,19 @@ class UserFavorites
 		$site_id = ( isset($site_id) ) ? $site_id : $this->site_id;
 		$favorites = $this->user_repo->getFavorites($user_id, $site_id);
 		if ( isset($filters) ) $this->filters = $filters;
+
+		// Post lookups must run on the site the favorites belong to (multisite)
+		$switched = false;
+		$switch_to = intval($site_id);
+		if ( is_multisite() && $switch_to > 0 && $switch_to !== get_current_blog_id() ){
+			switch_to_blog($switch_to);
+			$switched = true;
+		}
 		if ( isset($this->filters) && is_array($this->filters) ) $favorites = $this->filterFavorites($favorites);
-		return $this->removeInvalidFavorites($favorites);
+		$favorites = $this->removeInvalidFavorites($favorites);
+		if ( $switched ) restore_current_blog();
+
+		return $favorites;
 	}
 
 	/**
@@ -64,6 +75,7 @@ class UserFavorites
 	*/
 	private function removeInvalidFavorites($favorites)
 	{
+		if ( !is_array($favorites) ) return [];
 		foreach($favorites as $key => $favorite){
 			if ( !$this->postExists($favorite) ) unset($favorites[$key]);
 		}

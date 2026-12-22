@@ -87,6 +87,13 @@ As of version 1.1.0, Favorites is compatible with multisite installations. By de
 * Fix in multisite performance
 * Updates for PHP v8 compatibility
 * Fixes issue where saving custom markup in the no favorites text strips out html
+* Fixes fatal error in the user_favorite_count shortcode when using the post_types parameter
+* Fixes invalid nested list markup when a favorites list is empty
+* Fixes favorites from another site being filtered out of lists on multisite
+* Fixes PHP session warnings, and the Site Health active session notice, when using session save mode
+* Fixes "Trying to get property of non-object" notice when the global post is not a post object
+* Fixes "Cannot use a scalar value as an array" warning with malformed saved favorites
+* Fixes JavaScript error on multisite when a button's site is not in the user's favorites
 
 = 2.3.7 =
 * Security Updates

@@ -65,7 +65,9 @@ Favorites.ButtonUpdater = function()
 		plugin.data.siteid = $(plugin.activeButton).attr('data-siteid');
 		plugin.data.favorite_count = $(plugin.activeButton).attr('data-favoritecount');
 		plugin.data.site_index = plugin.utilities.siteIndex(plugin.data.siteid);
-		plugin.data.site_favorites = Favorites.userFavorites[plugin.data.site_index].posts;
+		// The button's site may not be in the user's favorites (e.g. multisite, or an invalid site_id)
+		var site_favorites = ( Favorites.userFavorites ) ? Favorites.userFavorites[plugin.data.site_index] : undefined;
+		plugin.data.site_favorites = ( site_favorites && site_favorites.posts ) ? site_favorites.posts : {};
 		if ( plugin.data.favorite_count <= 0 ) plugin.data.favorite_count = 0;
 	}
 

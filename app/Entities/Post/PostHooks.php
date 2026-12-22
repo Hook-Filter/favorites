@@ -36,7 +36,7 @@ class PostHooks
 	public function filterContent($content)
 	{
 		global $post;
-		if ( !$post ) return $content;
+		if ( !is_object($post) || !isset($post->post_type) ) return $content;
 		$this->post = $post;
 		$this->content = $content;
 

@@ -62,14 +62,21 @@ class FavoritesArrayFormatter
 	*/
 	private function resetIndexes()
 	{
+		if ( !is_array($this->formatted_favorites) ) $this->formatted_favorites = [];
 		foreach ($this->formatted_favorites as $site => $site_favorites) {
+			if ( !is_array($site_favorites) ){
+				unset($this->formatted_favorites[$site]);
+				continue;
+			}
 			// Make older posts compatible with new name
 			if (!isset($site_favorites['posts'])) {
-				$site_favorites['posts'] = $site_favorites['site_favorites'];
+				$site_favorites['posts'] = ( isset($site_favorites['site_favorites']) ) ? $site_favorites['site_favorites'] : [];
 				unset($this->formatted_favorites[$site]['site_favorites']);
 			}
+			if ( !is_array($site_favorites['posts']) ) $site_favorites['posts'] = [];
+			$this->formatted_favorites[$site]['posts'] = [];
 			foreach ($site_favorites['posts'] as $key => $favorite) {
-				unset($this->formatted_favorites[$site]['posts'][$key]);
+				if ( !is_int($favorite) && !is_string($favorite) ) continue;
 				$this->formatted_favorites[$site]['posts'][$favorite] = ['post_id' => $favorite];
 			}
 		}

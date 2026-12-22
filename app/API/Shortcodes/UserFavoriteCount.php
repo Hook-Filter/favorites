@@ -39,7 +39,7 @@ class UserFavoriteCount
 	{
 		if ( $this->options['post_types'] == "" ) return;
 		$post_types = explode(',', $this->options['post_types']);
-		$this->filters = ['post_type' => sanitize_text_field($post_types)];
+		$this->filters = ['post_type' => array_map('sanitize_text_field', array_map('trim', $post_types))];
 	}
 
 	/**
