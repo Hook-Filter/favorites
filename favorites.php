@@ -3,7 +3,7 @@
 Plugin Name: Favorites
 Plugin URI: https://hookandfilter.com/plugins/favorites/
 Description: Simple and flexible favorite buttons for any post type.
-Version: 2.3.8
+Version: 2.3.9
 Author: Hook & Filter
 Author URI: https://hookandfilter.com
 Text Domain: favorites

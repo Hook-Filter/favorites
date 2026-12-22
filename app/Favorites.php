@@ -12,7 +12,7 @@ class Favorites
 		$favorites_env = 'live';
 
 		global $favorites_version;
-		$favorites_version = '2.3.8';
+		$favorites_version = '2.3.9';
 
 		$app = new Favorites\Bootstrap;
 	}
