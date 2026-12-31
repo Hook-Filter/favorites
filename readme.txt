@@ -1,6 +1,6 @@
 === Favorites ===
 Contributors: kylephillips, hookandfilter
-Donate link: https://hookandfilter.com/
+Donate link: https://hookandfilter.com/?utm_source=favorites&utm_medium=readme&utm_campaign=plugin-info&utm_content=donate-link
 Tags: favorites, like, bookmark, favorite, likes, bookmarks, favourite, favourites, multisite, wishlist, wish list
 Requires at least: 3.8
 Requires PHP: 5.4
@@ -13,13 +13,27 @@ Favorites for any post type. Easily add favoriting/liking, wishlists, or any oth
 
 == Description ==
 
+**New: Favorites Pro**
+
+Favorites Pro is the premium version of Favorites, rebuilt for speed and for sites with many users. Your settings and every user's favorites carry over when you upgrade, and themes and custom code that use Favorites' template functions, shortcodes, hooks and filters keep working.
+
+* **Lists:** let people sort their favorites into lists, like "Gift ideas" or "Want to read", or define the lists for everyone.
+* **Share lists with a private link:** any list, or all of someone's favorites, always up to date. Visitors who haven't signed up can share too.
+* **WooCommerce wishlists:** a button next to "Add to cart", the exact variation saved, a Wishlist tab in My Account with "Add all to cart", and wishlists customers can share for birthdays and weddings.
+* **Blocks for everything,** with a live preview, and a "Favorites" Query Loop that lays out each visitor's favorites with any blocks you like.
+* **A button for each post type:** "Love" for recipes, "Add to Wishlist" for products, "Bookmark" for articles.
+* **Reports and trending:** see what visitors save in Dashboard → Favorites, and show what's popular lately with the Trending Favorites block.
+* **Fast and cache-friendly:** no jQuery, one request per page, and counts that stay accurate on busy sites. Favorites saved while logged out are added to the account at login.
+
+Favorites Pro needs WordPress 6.5 and PHP 8.0 or later. [Learn more about Favorites Pro](https://hookandfilter.com/plugins/favorites/?utm_source=favorites&utm_medium=readme&utm_campaign=pro-upgrade&utm_content=pro-announcement)
+
 **Why Favorites?**
 
 Favorites is designed for end users and theme developers. It provides an easy-to-use API for adding favorite button functionality to any post type.
 
 The plugin can provide a way to save favorites, likes, bookmarks, or any other similar types of data with its customizable button text.
 
-Visit [hookandfilter.com](http://hookandfilter.com) for a full list of available template functions and shortcodes.
+Visit [hookandfilter.com](https://hookandfilter.com/documentation/favorites/?utm_source=favorites&utm_medium=readme&utm_campaign=plugin-info&utm_content=documentation) for a full list of available template functions and shortcodes.
 
 **Features**
 
@@ -39,7 +53,7 @@ To approve the use of cookies, trigger the event "favorites-user-consent-approve
 
 **Multisite Compatible** - As of version 1.1.0, Favorites is multisite compatible. User favorites are saved on a site/blog basis, and may be retrieved and displayed across sites.
 
-For more information visit [hookandfilter.com](http://hookandfilter.com).
+For more information visit [hookandfilter.com](https://hookandfilter.com/plugins/favorites/?utm_source=favorites&utm_medium=readme&utm_campaign=plugin-info&utm_content=description).
 
 **Important: Favorites requires WordPress version 3.8 or higher, and PHP version 5.4 or higher.**
 
@@ -58,6 +72,11 @@ Yes, although the buttons may display the incorrect state momentarily. Button st
 
 = Is this plugin compatible with Multisite? =
 As of version 1.1.0, Favorites is compatible with multisite installations. By default, all shortcodes and template functions will pull data from the site being viewed. Specific site IDs may be passed as parameters for more control. See the documentation for more information.
+
+= How do I hide the messages about Favorites Pro? =
+The Favorites Pro panel on the settings page and the two Upgrade links in Favorites' row on the Plugins screen only appear to users who can install plugins, and nowhere else in the admin. To turn them off, for example on client sites, add this to your theme's functions.php or a plugin:
+
+`add_filter('favorites/pro_notices', '__return_false');`
 
 
 == Screenshots ==

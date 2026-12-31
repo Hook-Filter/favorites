@@ -20,6 +20,8 @@ class Bootstrap
 		add_action( 'init', [$this, 'init']);
 		add_action( 'admin_init', [$this, 'adminInit']);
 		add_filter( 'plugin_action_links_' . 'favorites/favorites.php', [$this, 'settingsLink']);
+		add_filter( 'plugin_action_links_' . plugin_basename(FAVORITES_PLUGIN_FILE), ['Favorites\\Entities\\ProNotices\\ProNotices', 'pluginsScreenLink'], 11);
+		add_filter( 'plugin_row_meta', ['Favorites\\Entities\\ProNotices\\ProNotices', 'pluginsScreenMeta'], 10, 2);
 	}
 
 	/**
@@ -60,7 +62,7 @@ class Bootstrap
 	public function settingsLink($links)
 	{ 
 		$settings_link = '<a href="options-general.php?page=simple-favorites">' . __('Settings', 'favorites') . '</a>'; 
-		$help_link = '<a href="http://favoriteposts.com">' . __('FAQ', 'favorites') . '</a>'; 
+		$help_link = '<a href="' . esc_url('https://hookandfilter.com/documentation/favorites/?utm_source=favorites&utm_medium=plugin&utm_campaign=plugin-info&utm_content=plugins-screen') . '" target="_blank" rel="noopener">' . __('Documentation', 'favorites') . '</a>'; 
 		array_unshift($links, $help_link); 
 		array_unshift($links, $settings_link);
 		return $links; 
