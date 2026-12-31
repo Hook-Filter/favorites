@@ -13,8 +13,12 @@
 		</a>
 	</h2>
 
-	<form method="post" enctype="multipart/form-data" action="options.php">
-		<?php include(Favorites\Helpers::view('settings-' . $tab, 'settings')); ?>
-		<?php submit_button(); ?>
-	</form>
+	<?php $favorites_show_pro = Favorites\Entities\ProNotices\ProNotices::enabled(); ?>
+	<div class="favorites-settings-layout<?php if ( $favorites_show_pro ) echo ' has-pro'; ?>">
+		<form method="post" enctype="multipart/form-data" action="options.php">
+			<?php include(Favorites\Helpers::view('settings-' . $tab, 'settings')); ?>
+			<?php submit_button(); ?>
+		</form>
+		<?php if ( $favorites_show_pro ) include(Favorites\Helpers::view('settings-pro', 'settings')); ?>
+	</div><!-- .favorites-settings-layout -->
 </div><!-- .wrap -->
