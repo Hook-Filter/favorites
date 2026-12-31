@@ -100,6 +100,9 @@ The Favorites Pro panel on the settings page and the two Upgrade links in Favori
 
 == Changelog ==
 
+= 2.4.0 =
+* Introducing Favorites Pro. Customize favorites by post type, add WooCommerce support, multiple lists with options for admin and user control, favoriting metrics, and much more!
+
 = 2.3.9 =
 * Security updates. Thank you to kta1kri for the responsible disclosures
 * Fixes issue where adding custom markup in the favorites button was not saving correctly
