@@ -1,0 +1,78 @@
+//
+// Admin Settings - Favorites Pro panel and the layout around it
+// --------------------------------------------------
+
+// The settings form, with the Pro panel beside it on wide screens and below it on narrow ones
+.favorites-settings-layout.has-pro {
+	display: flex;
+	align-items: flex-start;
+	gap: 24px;
+	> form {
+		flex: 1 1 auto;
+		min-width: 0;
+	}
+	@media screen and (max-width: 1100px) {
+		flex-direction: column;
+		> form {
+			width: 100%;
+		}
+	}
+}
+
+.favorites-settings-pro {
+	flex: 0 0 300px;
+	box-sizing: border-box;
+	margin-top: 1em;
+	padding: 24px;
+	background-color: $white;
+	@include wptable;
+	border-top: 4px solid $blue;
+	@media screen and (min-width: 1101px) {
+		position: sticky;
+		top: 56px;
+	}
+	@media screen and (max-width: 1100px) {
+		flex-basis: auto;
+		width: 100%;
+		max-width: 520px;
+	}
+	h3 {
+		margin: 0 0 4px;
+		font-size: 20px;
+		color: $blue;
+	}
+	h4 {
+		margin: 0;
+		font-size: 14px;
+	}
+	ul {
+		margin: 1.25em 0 1.5em;
+		padding: 0;
+		list-style: none;
+	}
+	li {
+		position: relative;
+		margin: 0 0 0.6em;
+		padding-inline-start: 1.5em;
+		line-height: 1.5;
+		&::before {
+			content: "✓";
+			position: absolute;
+			inset-inline-start: 0;
+			color: $blue;
+			font-weight: bold;
+		}
+	}
+	.favorites-settings-pro-button {
+		margin: 0;
+		.button-hero {
+			display: block;
+			width: 100%;
+			text-align: center;
+		}
+	}
+	.favorites-settings-pro-note {
+		margin: 1em 0 0;
+		color: #646970;
+	}
+}

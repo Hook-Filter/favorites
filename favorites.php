@@ -1,18 +1,18 @@
 <?php
 /*
 Plugin Name: Favorites
-Plugin URI: https://hookandfilter.com/plugins/favorites/
+Plugin URI: https://hookandfilter.com/plugins/favorites/?utm_source=favorites&utm_medium=plugin&utm_campaign=plugin-info&utm_content=plugin-uri
 Description: Simple and flexible favorite buttons for any post type.
-Version: 2.3.9
+Version: 2.4.0
 Author: Hook & Filter
-Author URI: https://hookandfilter.com
+Author URI: https://hookandfilter.com/?utm_source=favorites&utm_medium=plugin&utm_campaign=plugin-info&utm_content=author-uri
 Text Domain: favorites
 Domain Path: /languages/
 License: GPLv2 or later.
 Copyright: Hook & Filter
 */
 
-/*  Copyright 2026 Hook & Filter  (email : support@hookandfilter.com)
+/*  Copyright 2027 Hook & Filter  (email : support@hookandfilter.com)
 
     This program is free software; you can redistribute it and/or modify
     it under the terms of the GNU General Public License, version 2, as 
